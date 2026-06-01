@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שאלון מורחב - פיתוח אתרים (עד שיעור 5)</title>
+    <style>
+        /* הגדרות עיצוב כלליות (CSS) */
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f0f4f8; 
+            color: #333; 
+            margin: 0; 
+            padding: 20px; 
+        }
+        
+        /* עיצוב לקופסה הראשית (Div) שעוטפת הכל */
+        .container { 
+            background-color: #fff; 
+            padding: 30px; 
+            border-radius: 10px; 
+            max-width: 800px; 
+            margin: auto; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+        }
+        
+        /* עיצוב כותרות (Texts) */
+        h1 { 
+            text-align: center; 
+            color: #0056b3; 
+        }
+        
+        /* עיצוב הקופסאות של כל שאלה */
+        .question-box { 
+            background-color: #e9ecef; 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin-bottom: 20px; 
+        }
+        
+        .question-box h3 { 
+            margin-top: 0; 
+            color: #212529; 
+        }
+        
+        .options label { 
+            display: block; 
+            margin-bottom: 8px; 
+            cursor: pointer; 
+            font-size: 16px;
+        }
+        
+        /* עיצוב הכפתור (Buttons) */
+        button.submit-btn { 
+            background-color: #28a745; 
+            color: white; 
+            border: none; 
+            padding: 15px 20px; 
+            border-radius: 5px; 
+            font-size: 18px; 
+            cursor: pointer; 
+            width: 100%; 
+            display: block; 
+            font-weight: bold;
+        }
+        
+        button.submit-btn:hover { 
+            background-color: #218838; 
+        }
+        
+        /* עיצוב הציון */
+        #result { 
+            margin-top: 25px; 
+            font-size: 24px; 
+            font-weight: bold; 
+            text-align: center; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>שאלון מורחב: HTML ו-CSS (20 שאלות)</h1>
+    <p style="text-align: center;">השאלון עוסק בדיבים, אינפוטים, כפתורים, טקסטים ו-CSS (חומר לימוד עד שיעור 5).</p>
+    
+    <div id="quiz-form"></div>
+    
+    <button class="submit-btn" onclick="checkScore()">בדוק ציון</button>
+    
+    <div id="result"></div>
+</div>
+
+<script>
+    // רשימה (מערך) של כל 20 השאלות, התשובות האפשריות, ואינדקס התשובה הנכונה
+    const quizData = [
+        { q: "מה המטרה של התגית <div> ב-HTML?", options: ["ליצור קופסה או אזור לאגד אלמנטים יחד", "ליצור כפתור", "לקלוט נתונים מהמשתמש"], answer: 0 },
+        { q: "איך משנים את צבע הרקע ב-CSS?", options: ["color", "background-color", "bgcolor"], answer: 1 },
+        { q: "איזה סוג של אינפוט ניצור עבור סיסמה?", options: ["type='text'", "type='hidden'", "type='password'"], answer: 2 },
+        { q: "איזו תגית משמשת ליצירת פסקה של טקסט רגיל?", options: ["<p>", "<h1>", "<div>"], answer: 0 },
+        { q: "איזו תגית יוצרת כפתור לחיץ?", options: ["<div>", "<button>", "<input>"], answer: 1 },
+        { q: "מה תפקיד שפת ה-CSS?", options: ["לבניית שלד האתר", "ליצירת מסדי נתונים", "לעיצוב, צבעים וסגנון האתר"], answer: 2 },
+        { q: "איך נגדיר אינפוט (Input) שיקבל רק מספרים?", options: ["type='number'", "type='text'", "type='digits'"], answer: 0 },
+        { q: "מהי תגית הכותרת הגדולה ביותר?", options: ["<h6>", "<h1>", "<header>"], answer: 1 },
+        { q: "כיצד נשנה את צבע הטקסט לירוק ב-CSS?", options: ["text-color: green;", "background: green;", "color: green;"], answer: 2 },
+        { q: "מה המטרה של תגית <input>?", options: ["לקבל נתונים (קלט) מהמשתמש", "להציג טקסט קבוע למשתמש", "לאגד תמונות"], answer: 0 },
+        { q: "האם אפשר להכניס כפתור (<button>) לתוך קופסה (<div>)?", options: ["לא, זה יגרום לשגיאה", "כן, זה אפשרי ונפוץ", "רק אם הכפתור מוסתר"], answer: 1 },
+        { q: "איזה סוג של אינפוט ניצור לשם משתמש רגיל (טקסט קצר)?", options: ["type='password'", "type='name'", "type='text'"], answer: 2 },
+        { q: "כיצד נשנה את גודל הטקסט ב-CSS?", options: ["font-size", "text-size", "size"], answer: 0 },
+        { q: "מהי תגית הכותרת הקטנה ביותר ב-HTML?", options: ["<h1>", "<h6>", "<h7>"], answer: 1 },
+        { q: "היכן בדרך כלל נרשום את קוד ה-CSS במסמך ה-HTML?", options: ["בסוף מסמך ה-<body>", "בתוך תגית <title>", "בתוך תגית <style> באזור ה-<head>"], answer: 2 },
+        { q: "מה יקרה אם לא נציין את המאפיין type בתוך <input>?", options: ["ברירת המחדל היא טקסט רגיל (text)", "ברירת המחדל היא סיסמה (password)", "הדף לא יעבוד"], answer: 0 },
+        { q: "אם נרצה לבחור אפשרות אחת מתוך כמה (כמו בשאלון זה), באיזה אינפוט נשתמש?", options: ["type='checkbox'", "type='radio'", "type='text'"], answer: 1 },
+        { q: "איך נגרום לטקסט בפסקה להיות ממורכז (באמצע) בעזרת CSS?", options: ["align: center;", "center-text: true;", "text-align: center;"], answer: 2 },
+        { q: "מה ההבדל בין <h1> ל- <p>?", options: ["<h1> משמש לכותרות ראשיות ו-<p> משמש לפסקאות טקסט רגילות", "אין הבדל, שניהם עושים אותו דבר בדיוק", "<h1> הוא תמיד טקסט קטן ו-<p> הוא טקסט גדול"], answer: 0 },
+        { q: "אם נגדיר ל-<div> ב-CSS: background-color: black; ו- color: white;, מה נקבל?", options: ["קופסה לבנה עם טקסט שחור", "התכונות יבטלו אחת את השנייה", "קופסה שחורה עם טקסט לבן"], answer: 2 }
+    ];
+
+    const quizForm = document.getElementById('quiz-form');
+
+    // פונקציה שמייצרת את השאלות על המסך אוטומטית
+    quizData.forEach((q, index) => {
+        const box = document.createElement('div');
+        box.className = 'question-box';
+        
+        const title = document.createElement('h3');
+        title.textContent = (index + 1) + ". " + q.q;
+        box.appendChild(title);
+        
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+        
+        q.options.forEach((opt, optIndex) => {
+            const label = document.createElement('label');
+            const radio = document.createElement('input');
+            radio.type = 'radio'; // שימוש באינפוט מסוג רדיו
+            radio.name = 'q' + index;
+            radio.value = optIndex;
+            
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(' ' + opt));
+            optionsDiv.appendChild(label);
+        });
+        
+        box.appendChild(optionsDiv);
+        quizForm.appendChild(box);
+    });
+
+    // פונקציה לחישוב הציון כשלוחצים על הכפתור
+    function checkScore() {
+        let score = 0;
+        let answered = 0;
+        const pointsPerQuestion = 100 / quizData.length; // 5 נקודות לכל שאלה במקרה של 20 שאלות
+
+        quizData.forEach((q, index) => {
+            // בודק איזה אינפוט נבחר
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (selected) {
+                answered++;
+                if (parseInt(selected.value) === q.answer) {
+                    score += pointsPerQuestion;
+                }
+            }
+        });
+
+        const resultDiv = document.getElementById('result');
+        
+        // מוודא שהמשתמש ענה על הכל
+        if (answered < quizData.length) {
+            resultDiv.style.color = 'red';
+            resultDiv.innerHTML = `ענית רק על ${answered} שאלות מתוך ${quizData.length}. אנא ענה על כולן!`;
+            return;
+        }
+
+        const finalScore = Math.round(score);
+        resultDiv.innerHTML = "הציון הסופי שלך הוא: " + finalScore + " מתוך 100";
+        
+        // צבעים שונים לפי הציון
+        if (finalScore >= 90) {
+            resultDiv.style.color = "green";
+            resultDiv.innerHTML += "<br>אלופה! / אלוף! שלטת בחומר ב-100%!";
+        } else if (finalScore >= 60) {
+            resultDiv.style.color = "orange";
+            resultDiv.innerHTML += "<br>כל הכבוד, אבל שווה לחזור קצת על המחברת.";
+        } else {
+            resultDiv.style.color = "red";
+            resultDiv.innerHTML += "<br>הציון קצת נמוך. כדאי לקרוא שוב על שיעורים 1-5 ולנסות שוב.";
+        }
+    }
+</script>
+
+</body>
+</html>
